@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "./ui/dialog";
 import { Button } from "./ui/button";
-import { Download, FileText, File } from "lucide-react";
+import { Download, FileText, File, Gamepad2 } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 
 interface Book {
@@ -16,6 +16,7 @@ interface Book {
   description?: string;
   epubUrl?: string;
   pdfUrl?: string;
+  gameUrl?: string;
 }
 
 interface BookCardProps {
@@ -34,6 +35,14 @@ const BookCard = ({ book, className }: BookCardProps) => {
     e.stopPropagation();
     searchParams.set("genre", genre);
     setSearchParams(searchParams);
+    setIsDialogOpen(false);
+  };
+
+  const isGame = book.genre?.some((g) => g.toLowerCase() === "videojuego") ?? false;
+
+  const handleGameDownload = () => {
+    if (!book.gameUrl) return;
+    window.open(book.gameUrl, "_blank", "noopener");
     setIsDialogOpen(false);
   };
 
@@ -147,6 +156,24 @@ const BookCard = ({ book, className }: BookCardProps) => {
               </div>
 
               <div className="flex flex-col gap-3 mt-2 md:mt-0">
+                {isGame ? (
+                <Button
+                  variant="outline"
+                  className="w-full justify-start gap-3 py-4 border-gold/30 hover:bg-gold/10 hover:border-gold/50 hover:text-current"
+                  onClick={handleGameDownload}
+                  disabled={!book.gameUrl}
+                >
+                  <Gamepad2 className="w-5 h-5 text-gold" />
+                  <div className="flex flex-col items-start">
+                    <span className="font-display text-sm">Descargar juego</span>
+                    <span className="font-body text-xs text-muted-foreground">
+                      {book.gameUrl ? "Instalador para PC" : "Descarga aún no disponible"}
+                    </span>
+                  </div>
+                  <Download className="w-4 h-4 ml-auto text-muted-foreground" />
+                </Button>
+                ) : (
+                <>
                 <Button
                   variant="outline"
                   className="w-full justify-start gap-3 py-4 border-gold/30 hover:bg-gold/10 hover:border-gold/50 hover:text-current"
@@ -174,6 +201,8 @@ const BookCard = ({ book, className }: BookCardProps) => {
                   </div>
                   <Download className="w-4 h-4 ml-auto text-muted-foreground" />
                 </Button>
+                </>
+                )}
 
               </div>
             </div>

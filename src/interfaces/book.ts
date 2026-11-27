@@ -9,4 +9,5 @@ export interface Book {
   description?: string; 
   epubUrl?: string;
   pdfUrl?: string;
+  gameUrl?: string; // descarga del juego (fichas con el género "Videojuego")
 }

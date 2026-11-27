@@ -18,8 +18,7 @@ export const books: Book[] = [
   • Almacenamiento: 12 GB (se recomienda SSD)`,
       year: 2024,
       genre: ["Videojuego", "Acción", "Mundo abierto"],
-      epubUrl: "",
-      pdfUrl: "",
+      gameUrl: "",
     },
 
       {

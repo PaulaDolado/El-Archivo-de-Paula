@@ -2,6 +2,26 @@ import { Book } from "@/interfaces/book";
 
 export const books: Book[] = [
 
+    {
+      id: "81",
+      title: "Red Dead Redemption",
+      author: "Rockstar Games",
+      cover: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2668510/library_600x900.jpg",
+      description: `Videojuego de acción y aventura en mundo abierto. John Marston, un antiguo forajido, recorre la frontera entre Estados Unidos y México para dar caza a los miembros de su vieja banda. Incluye también Undead Nightmare, una campaña aparte en la que una plaga de muertos vivientes invade el mismo mapa.
+
+  Requisitos del sistema (mínimos / recomendados):
+  • Sistema: Windows 10 de 64 bits
+  • Procesador: Intel Core i5-4670 o AMD FX-9590 / Intel Core i5-8500 o AMD Ryzen 5 3500X
+  • Memoria: 8 GB de RAM
+  • Gráficos: NVIDIA GTX 960 o AMD Radeon R7 360 / NVIDIA RTX 2070 o AMD RX 5700 XT
+  • DirectX: versión 12
+  • Almacenamiento: 12 GB (se recomienda SSD)`,
+      year: 2024,
+      genre: ["Videojuego", "Acción", "Mundo abierto"],
+      epubUrl: "",
+      pdfUrl: "",
+    },
+
       {
       id: "80",
       title: "El ladrón de lengua negra",
